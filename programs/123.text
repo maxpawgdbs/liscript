@@ -1,0 +1,20 @@
+f g
+map(f, nil) = nil
+map(g, nil) = nil
+h = f(g)
+map(h, nil) = nil
+l = [...] : true
+cons(x, l)
+map(h, l) = map(g, map(f, l))
+map(h, cons(x, l)) = cons(h(x), map(h, l))
+map(g, cons(f(x), map(f, l)) = cons(g(f(x)), map(g, map(f, l)))
+
+1 + 2 + ... + n = n * (n + 1) / 2
+n = 1: 1 * (1 + 1) / 2 = 1 * 2 / 2 = 1
+n = k: true
+n = k + 1:
+  1 + 2 + ... + k + (k+1) = k * (k + 1) / 2 + (k + 1) = (k + 1) * (k + 2) / 2
+
+nil = 0 : true
+l длина конечна
+cons(x, l) = 1 + len(l)
