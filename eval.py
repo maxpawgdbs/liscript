@@ -1,4 +1,4 @@
-from list import is_nil, car, cdr, is_cons_list, cons, nil
+from list import is_nil, car, cdr, is_cons_list, cons, nil, LazyCDR
 from enums import OP, PR, SF, values_to_string
 from show import repr, show
 from symbol import is_symbol, symbol
@@ -6,6 +6,7 @@ from parser import parser
 from dlambda import Lambda, Dambda, Racro, LazyCall
 from enviroment import Env, macro_env, env
 import errors
+from settings import settings
 
 REST_ARGS = symbol("rest-args")
 
@@ -478,12 +479,17 @@ def eval_value(value, e, strict=True):
                     else:
                         return type(arg).__name__
                 elif head == SF.CONS:
-                    args = [eval_value(value, e) for value in get_args(tail, 2)]
-                    if not is_cons_list(args[1]):
-                        errors.raise_error_log(
-                            "/eval.py/eval_value/ cons получил вторым аргументом не лист"
-                        )
-                    return cons(args[0], args[1])
+                    if not settings.lazy_list:
+                        args = [eval_value(value, e) for value in get_args(tail, 2)]
+                        if not is_cons_list(args[1]):
+                            errors.raise_error_log(
+                                "/eval.py/eval_value/ cons получил вторым аргументом не лист"
+                            )
+                        return cons(args[0], args[1])
+                    else:
+                        args = get_args(tail, 2)
+                        args[0] = eval_value(args[0], e, True)
+                        return cons(args[0], LazyCDR(args[1], e, eval_value))
                 elif head == SF.CAR:
                     arg = eval_value(get_args(tail, 1)[0], e)
                     if not is_cons_list(arg):

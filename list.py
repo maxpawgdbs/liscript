@@ -32,6 +32,13 @@
 import errors
 
 
+class LazyCDR:
+    def __init__(self, v, e, f):
+        self.v = v
+        self.e = e
+        self.f = f
+
+
 class ConsList:
     def __init__(self, car, cdr):
         self.car = car
@@ -57,6 +64,11 @@ def car(list):
 def cdr(list):
     if is_nil(list):
         errors.raise_error_log("cdr от пустого списка")
+    cdr = list.cdr
+    if isinstance(cdr, LazyCDR):
+        r = cdr.f(cdr.v, cdr.e)
+        list.cdr = r
+        return r
     return list.cdr
 
 
