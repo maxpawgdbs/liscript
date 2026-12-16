@@ -1,5 +1,7 @@
 (def nil '())
 
+(def \n (python! "chr(10)"))
+
 (def nil? (lambda (l) (= l nil)))
 
 (def list (lambda () rest-args))
@@ -370,5 +372,18 @@
   (cond
     (nil? l) nil
     (append (f (car l)) (mapcat f (cdr l)))))
+
+(defn take-even (l)
+  (cond
+    (nil? l) nil
+    (nil? (cdr l)) l
+    (cons (car l) (take-even (cdr (cdr l))))))
+
+(defmacro loop (args)
+  (list (list lambda
+              nil
+              (list do
+                    (list def 'recur (list lambda (take-even args) (cons do rest-args)))
+                    (cons 'recur (take-even (cdr args)))))))
 
 (symbol "LiScript dev version by november 2026")

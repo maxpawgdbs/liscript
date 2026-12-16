@@ -11,7 +11,7 @@ def eval_text(text, mode="text"):
     text = strip_trash_left(text)
     while text:
         x, text = parser(text)
-        # x = macroexpand(x)
+        x = macroexpand(x)
         # x = eval_value(x, env)
         if settings.settings.eval_iter:
             max_stack_size = [1]

@@ -521,9 +521,10 @@ def eval_value(value, e, strict=True):
                             return eval_value(car(tail), e, strict)
                         else:
                             tail = cdr(tail)
-                    errors.raise_error_log(
-                        "/eval.py/eval_value/ cond получил недостаточно аргументов"
-                    )
+                    return nil
+                    # errors.raise_error_log(
+                    #     "/eval.py/eval_value/ cond получил недостаточно аргументов"
+                    # )
                 elif head == SF.EVAL:
                     arg = eval_value(get_args(tail, 1)[0], e)
                     return eval_value(arg, e)
